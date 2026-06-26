@@ -1,0 +1,66 @@
+# ============================================================================
+# Step 4 — Ansible: configure the server and deploy   (YOUR TASK — no solution provided)
+# ============================================================================
+#
+# Goal: point Ansible at the server created in Step 3 and automate the whole
+#       deployment end-to-end.
+#
+# The playbook must, on the target webserver:
+#   1. Update and upgrade the OS packages.
+#   2. Install Docker, git, and any other tooling you need.
+#   3. Create an `app/` directory in the root user's home directory ONLY if it
+#      does not already exist (check first / make it idempotent).
+#   4. Git pull this project into that directory.
+#   5. Run the project with Docker Compose so the site comes up.
+#
+# End result we expect:
+#   - The website is reachable from outside at http://<server-ip>.
+#   - Links work and content renders correctly.
+#   - Re-running the playbook is idempotent (no errors, nothing recreated needlessly).
+#
+# How we'll check:
+#   - `ansible-playbook --syntax-check playbook.yml` passes.
+#   - A run brings the site up and a second run reports no unexpected changes.
+#
+# TODO: write your playbook below (define hosts, become, and the tasks above).
+
+-
+#I have little experience with Ansible, only in terms of working with AWS 
+#I don’t have enough experience to know exactly how to do it properly.
+#I looked up how to do it, but I still didn’t understand. I’m sorry.
+
+- name: step4
+  hosts: web
+  become: true
+ 
+  vars:
+    app_dir: /root/app
+    repo_url: "____"
+    repo_branch: "main"
+ 
+  tasks:
+   - name: update apt cache
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+ 
+    - name: upgrade all packages
+      apt:
+        upgrade: dist
+        autoremove: yes
+        autoclean: yes
+
+    - name: Wait for site on port 80
+      wait_for:
+        host: localhost
+        port: 80
+        timeout: 30
+ 
+    - name: Check HTTP response
+      uri:
+        url: "http://localhost/"
+        status_code: 200
+      register: result
+    
+    - 
+

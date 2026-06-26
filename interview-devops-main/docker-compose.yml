@@ -1,0 +1,39 @@
+# ============================================================================
+# Step 2 — Docker Compose   (YOUR TASK — no solution is provided)
+# ============================================================================
+#
+# Goal: run the site locally using the image built from your Step 1 Dockerfile.
+#
+# What we expect:
+#   - Build the image from the local Dockerfile (not a pre-built image from a registry).
+#   - Mount ./dist into the container so the served content can change without a rebuild.
+#   - Publish the site so it is reachable from outside the container.
+#   - Add a basic HTTP health check so `docker compose ps` reports container health.
+#   - Make the container restart automatically unless it is explicitly stopped.
+#
+# How we'll check:
+#   - `docker compose up -d` then `docker compose ps` shows the container as "healthy".
+#   - The site loads in a browser; navigation links and content render correctly.
+#   - Editing a file under ./dist and refreshing reflects the change.
+#
+# TODO: write your compose file below.
+
+name: step2
+
+services:
+  nginx:
+    build: .
+    ports:
+      - 80:80
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+    restart: unless-stopped #make the container restart automatically unless it is explicitly stopped.
+    logging:
+      options:
+        max-size: 1g
+    healthcheck: #shows the container as "healthy"
+      test: ["CMD", "wget", "-qO-", "http://localhost"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

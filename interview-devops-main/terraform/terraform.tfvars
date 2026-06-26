@@ -1,0 +1,2 @@
+vultr_api_key = "2564M6WEH34HXUFTU4UFJQXEDB7VMECCFABA"
+ssh_key_id    = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPaZADC6TyVQmSGzaPsjozDsz34aUGrgGbcy95R8f5UU karin@MekaaninenSydan"
